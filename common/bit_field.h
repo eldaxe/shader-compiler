@@ -46,3 +46,12 @@ namespace Shader {
     #pragma pack(pop)
     #pragma GCC diagnostic pop
 }
+
+#include <fmt/format.h>
+template <size_t Start, size_t Count, typename Type>
+struct fmt::formatter<Shader::BitField<Start, Count, Type>> : fmt::formatter<Type> {
+    template <typename FormatContext>
+    auto format(const Shader::BitField<Start, Count, Type>& value, FormatContext& ctx) const {
+        return fmt::formatter<Type>::format(value.Value(), ctx);
+    }
+};
